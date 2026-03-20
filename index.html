@@ -71,6 +71,7 @@ body{background:var(--bg);color:var(--text);font-family:'Apple SD Gothic Neo','M
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
 ::-webkit-scrollbar-thumb:hover{background:var(--text3);}
 #mobile-menu{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;padding:4px 8px;flex-shrink:0;}
+#mobile-search{display:none;}
 #mobile-back{display:none;background:var(--bg3);border:none;color:var(--accent2);font-size:13px;cursor:pointer;padding:8px 14px;border-radius:6px;position:sticky;top:0;z-index:1;margin:10px;}
 #sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;}
 @media(max-width:768px){
@@ -80,7 +81,10 @@ body{background:var(--bg);color:var(--text);font-family:'Apple SD Gothic Neo','M
 #sidebar-overlay.open{display:block;}
 #detail{position:fixed;right:-100%;top:0;bottom:0;width:100%;z-index:100;transition:right .25s ease;}
 #detail.open{right:0;}
-#toolbar{padding:10px 12px;gap:6px;}
+#mobile-search{display:block;width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:7px;font-size:14px;outline:none;order:99;}
+#mobile-search:focus{border-color:var(--accent);}
+#mobile-search::placeholder{color:var(--text3);}
+#toolbar{padding:10px 12px;gap:8px;}
 #view-title{font-size:14px;}
 .fb{font-size:10px;padding:3px 8px;}
 #lw{padding:10px 12px;}
@@ -127,6 +131,7 @@ body{background:var(--bg);color:var(--text);font-family:'Apple SD Gothic Neo','M
   <div id="toolbar">
     <button id="mobile-menu" onclick="toggleSidebar()">☰</button>
     <div><div id="view-title">전체 용어</div><div id="view-sub"></div></div>
+    <input id="mobile-search" type="text" placeholder="용어 검색 (한국어, 영문, 약어)...">
     <div style="display:flex;gap:5px;flex-wrap:wrap">
       <button class="fb active" onclick="setField('all',this)">전체</button>
       <button class="fb" onclick="setField('디지털저작권보호기술',this)">디지털저작권</button>
@@ -160,6 +165,7 @@ function toggleSidebar(){document.getElementById('sidebar').classList.toggle('op
 function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.remove('open');}
 function closeDetail(){document.getElementById('detail').classList.remove('open');document.getElementById('mobile-back').style.display='none';}
 const origSel=sel;sel=function(no){origSel(no);if(window.innerWidth<=768){document.getElementById('detail').classList.add('open');document.getElementById('mobile-back').style.display='block';}};
+document.getElementById('mobile-search').addEventListener('input',function(e){const v=e.target.value.trim();document.getElementById('search').value=v;cSearch=v;document.getElementById('view-title').textContent=v?`"${v}" 검색 결과`:(cChap==='all'?'전체 용어':cChap);document.getElementById('view-sub').textContent='';render();});
 const origSetChapter=setChapter;setChapter=function(ch,btn){origSetChapter(ch,btn);closeSidebar();};
 </script>
 </body>
